@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Planar 2 GDL - Simulación</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Simulación de Control de Posición - Robot Planar 2 GDL</h1>
+        <p>Primer Examen Parcial - Robótica</p>
+    </header>
+
+    <div class="container">
+        <div class="simulation-area">
+            <h2>Espacio de Trabajo Cartesiano (cm)</h2>
+            <canvas id="robotCanvas" width="600" height="600"></canvas>
+            <div id="workspace-message" class="message-box info">Robot listo. Posición Inicial: (14.0, 14.0) cm</div>
+        </div>
+
+        <div class="controls-area">
+            
+            <h2>Control de Posición Cartesiana</h2>
+            
+            <div class="input-group">
+                <label for="xd">Posición $x_d$ (cm):</label>
+                <input type="number" id="xd" value="10" min="-26" max="26" step="0.1">
+            </div>
+            <div class="input-group">
+                <label for="yd">Posición $y_d$ (cm):</label>
+                <input type="number" id="yd" value="10" min="-26" max="26" step="0.1">
+            </div>
+            
+            <button id="move-tcp-btn">Trasladar TCP (Animar Trayectoria)</button>
+
+            <button id="home-position-btn">Ir a Posición Inicial (14, 14 cm)</button>
+            
+            <hr>
+            
+            <h3>Parámetros de Trayectoria</h3>
+            <p>Tiempo Inicial $t_i$: <span id="ti-value">0 s</span></p> 
+            <p>Tiempo Final $t_f$: <span id="tf-value">20 s</span></p>
+            <p class="small-text">Trayectorias generadas con Polinomios de Quinto Orden.</p>
+
+        </div>
+
+        <div class="graphs-area">
+            <h2>Trayectorias Articulares Deseadas</h2>
+            <div class="graph-container">
+                <h3>Articulación 1 $q_{1d}$ vs. Tiempo (t)</h3>
+                <canvas id="q1Chart"></canvas>
+            </div>
+            <div class="graph-container">
+                <h3>Articulación 2 $q_{2d}$ vs. Tiempo (t)</h3>
+                <canvas id="q2Chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
